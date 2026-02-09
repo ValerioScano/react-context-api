@@ -6,22 +6,23 @@ import ProductsListPage from "./pages/ProductsListPage"
 import AboutUs from "./pages/AboutUsPage"
 import DefaultLayout from "./components/DefaultLayout"
 import ProductPage from "./pages/ProductPage"
+import { BudgetProvider } from "./contexts/BudgetContext"
 
 function App() {
-  // const [count, setCount] = useState(0)
-
   return (
     <>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<DefaultLayout />}>
-            <Route path="/" element={<Homepage />}></Route>
-            <Route path="ProductsListPage" element={<ProductsListPage />}></Route>
-            <Route path="AboutUs" element={<AboutUs />}></Route>
-            <Route path="ProductsListPage/:id" element={<ProductPage />}></Route>
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <BudgetProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<DefaultLayout />}>
+              <Route path="/" element={<Homepage />}></Route>
+              <Route path="ProductsListPage" element={<ProductsListPage />}></Route>
+              <Route path="AboutUs" element={<AboutUs />}></Route>
+              <Route path="ProductsListPage/:id" element={<ProductPage />}></Route>
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </BudgetProvider>
     </>
   )
 }
