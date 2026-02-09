@@ -1,0 +1,17 @@
+ul {
+    display: flex;
+    gap: 1rem;
+    justify-content: end;
+    align-items: center;
+    list-style-type: none;
+    font-weight: bold;
+}
+
+.link {
+    color: orange;
+    text-decoration: none;
+}
+
+.link:global(.active) {
+    color: red;
+}
